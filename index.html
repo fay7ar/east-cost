@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>إيست كوست</title>
+    <title>إيست كوست - خارج الخدمة</title>
     
     <link rel="icon" type="image/png" href="https://up6.cc/2026/10/176744974471061.png">
     <link rel="apple-touch-icon" href="https://up6.cc/2026/10/176744974471061.png">
@@ -12,243 +12,83 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="إيست كوست">
 
-    <link rel="manifest" href="data:application/json;base64,ewogICJuYW1lIjogIsmM2YrYs9iqINmD2YjYs9iqIiwKICAic2hvcnRfbmFtZSI6ICLYpdmK2LPYqiIsCiAgInN0YXJ0X3VybCI6ICIuIiwKICAiZGlzcGxheSI6ICJzdGFuZGFsb25lIiwKICAiYmFja2dyb3VuZF9jb2xvciI6ICIjZmZmZmZmIiwKICAidGhlbWVfY29sb3IiOiAiI2Y5NzMxNSIsCiAgImljb25zIjogWwogICAgewogICAgICAic3JjIjogImh0dHBzOi8vdXA2LmNjLzIwMjYvMTAvMTc2NzQ0OTc0NDcxMDYxLnBuZyIsCiAgICAgICJzaXplcyI6ICI1MTJ4NTEyIiwKICAgICAgInR5cGUiOiAiaW1hZ2UvcG5nIgogICAgfQogIF0KfQ==">
-
-    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-database-compat.js"></script>
-    <script>
-      const firebaseConfig = {
-      apiKey: "AIzaSyCRxYXEP9XYj59ErEUMGCIk_8kGHceGxlk",
-      authDomain: "eastcost-ly.firebaseapp.com",
-      databaseURL: "https://eastcost-ly-default-rtdb.firebaseio.com",
-      projectId: "eastcost-ly",
-      storageBucket: "eastcost-ly.firebasestorage.app",
-      messagingSenderId: "57327175652",
-      appId: "1:57327175652:web:d6687e3a2257a3010da9f1"
-    };
-        firebase.initializeApp(firebaseConfig);
-        const db = firebase.database();
-    </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
-        #splash-screen {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: white;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            z-index: 100;
-            transition: opacity 0.5s ease-out, visibility 0.5s;
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
         }
-        #splash-screen img {
-            width: 250px;
-            height: auto;
-            animation: pulse 2s infinite;
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-12px); }
         }
-        @keyframes pulse {
-            0% { transform: scale(0.95); opacity: 0.8; }
-            50% { transform: scale(1); opacity: 1; }
-            100% { transform: scale(0.95); opacity: 0.8; }
+        .float-anim {
+            animation: float 3s ease-in-out infinite;
         }
-        .hidden-content { opacity: 0; overflow: hidden; height: 0; }
-        .show-content { opacity: 1; height: auto; transition: opacity 1s ease-in; }
-        
-        #passwordModal {
-            transition: all 0.3s ease-in-out;
+        @keyframes pulse-ring {
+            0% { transform: scale(0.9); opacity: 0.6; }
+            70% { transform: scale(1.3); opacity: 0; }
+            100% { transform: scale(1.3); opacity: 0; }
+        }
+        .pulse-ring::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background-color: rgba(249, 115, 22, 0.3);
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
         }
     </style>
 </head>
-<body class="bg-gray-100 p-4 text-right font-sans">
+<body class="bg-gray-50 min-h-screen flex items-center justify-center p-6 text-right font-sans">
 
-    <div id="splash-screen">
-        <img src="https://up6.cc/2026/10/176744974471061.png" alt="إيست كوست">
-    </div>
-
-    <div id="passwordModal" class="fixed inset-0 bg-black/50 hidden z-[200] flex items-center justify-center p-4 backdrop-blur-sm">
-        <div class="bg-white w-full max-w-xs rounded-2xl p-6 shadow-2xl scale-95 transition-transform duration-300">
-            <div class="text-center mb-4">
-                <div class="bg-orange-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3">
-                    <i class="ph ph-lock-key text-orange-600 text-3xl"></i>
-                </div>
-                <h3 class="text-lg font-bold text-gray-800">تحقق من الهوية</h3>
-                <p class="text-sm text-gray-500">أدخل كلمة سر السيارة المكونة من 4 أرقام</p>
-            </div>
-            <input id="modalPasswordInput" type="password" maxlength="4" inputmode="numeric" placeholder="****" 
-                   class="w-full text-center tracking-[1em] text-2xl border-2 border-orange-100 rounded-xl p-3 focus:border-orange-500 outline-none mb-4">
-            <div class="flex gap-2">
-                <button onclick="confirmUnlock()" class="flex-1 bg-orange-600 text-white font-bold py-3 rounded-xl hover:bg-orange-700 transition-colors">تأكيد</button>
-                <button onclick="closePasswordModal()" class="flex-1 bg-gray-100 text-gray-600 font-bold py-3 rounded-xl hover:bg-gray-200 transition-colors">إلغاء</button>
-            </div>
+    <div class="max-w-md w-full text-center">
+        <!-- الشعار -->
+        <div class="flex justify-center mb-8">
+            <img src="https://up6.cc/2026/10/176744974471061.png" alt="إيست كوست" class="w-32 h-auto float-anim">
         </div>
-    </div>
 
-    <div id="main-content" class="hidden-content">
-        <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2"></div>
-
-        <div class="max-w-md mx-auto mb-24">
-            <div class="text-center py-6">
-                <h1 class="text-2xl font-bold text-orange-600">قاراج إيست كوست</h1>
-                <p class="text-gray-500">تتبع حالة صيانة سيارتك بكل سهولة</p>
-            </div>
-
-            <div id="bookingPageView" class="hidden">
-                <div class="bg-white p-6 rounded-2xl shadow-lg border-t-4 border-orange-500">
-                    <h2 class="text-xl font-bold mb-4 text-gray-800 flex items-center gap-2">
-                        <i class="ph ph-calendar-plus text-orange-500"></i> طلب حجز موعد
-                    </h2>
-                    <div class="space-y-4">
-                        <div>
-                            <label class="block text-sm font-bold text-gray-600 mb-1">نوع السيارة</label>
-                            <input id="bookingCarModel" type="text" placeholder="مثلاً: كيا سبورتج" class="w-full border-2 border-orange-50 p-3 rounded-lg focus:ring-2 focus:ring-orange-500 outline-none" />
-                        </div>
-                        <div>
-                            <label class="block text-sm font-bold text-gray-600 mb-1">التاريخ المطلوب</label>
-                            <input id="bookingDate" type="date" class="w-full border-2 border-orange-50 p-3 rounded-lg focus:ring-2 focus:ring-orange-500 outline-none" />
-                        </div>
-                        <div>
-                            <label class="block text-sm font-bold text-gray-600 mb-1">رقم الهاتف</label>
-                            <input id="bookingPhone" type="text" placeholder="09XXXXXXXX" class="w-full border-2 border-orange-50 p-3 rounded-lg focus:ring-2 focus:ring-orange-500 outline-none" />
-                        </div>
-                        <button onclick="submitBooking()" class="w-full bg-orange-600 hover:bg-orange-700 text-white py-3 rounded-xl font-bold shadow-md transition-all">إرسال الطلب</button>
-                    </div>
-                </div>
-            </div>
-
-            <div id="clientCarsView">
-                <div class="relative mb-6">
-                    <input id="searchInput" oninput="filterCars()" placeholder="ابحث برقم السيارة..." 
-                           class="w-full p-3 pr-10 rounded-xl border-2 border-orange-200 focus:border-orange-500 outline-none shadow-sm">
-                    <i class="ph ph-magnifying-glass absolute right-3 top-3.5 text-orange-400 text-xl"></i>
-                </div>
-                <div id="clientCars" class="space-y-4"></div>
+        <!-- أيقونة خارج الخدمة -->
+        <div class="relative flex justify-center mb-8">
+            <div class="pulse-ring relative bg-orange-100 w-24 h-24 rounded-full flex items-center justify-center">
+                <i class="ph ph-wrench text-orange-600 text-5xl"></i>
             </div>
         </div>
 
-        <div class="fixed bottom-0 left-0 right-0 bg-white border-t flex justify-around py-3 shadow-[0_-2px_10px_rgba(0,0,0,0.05)]">
-            <button onclick="switchTab('booking')" id="bookingTabBtn" class="flex flex-col items-center text-gray-400 transition-colors">
-                <i class="ph ph-calendar-check text-2xl"></i>
-                <span class="text-xs font-bold">حجز موعد</span>
-            </button>
-            <button onclick="switchTab('cars')" id="carsTabBtn" class="flex flex-col items-center text-orange-600 transition-colors">
-                <i class="ph ph-car-profile text-2xl"></i>
-                <span class="text-xs font-bold">الرئيسية</span>
-            </button>
+        <!-- العنوان -->
+        <h1 class="text-2xl font-bold text-gray-800 mb-3">التطبيق خارج الخدمة حالياً</h1>
+
+        <!-- الرسالة -->
+        <p class="text-gray-500 leading-relaxed mb-2">
+            نعتذر عن الإزعاج، نقوم حالياً بأعمال صيانة وتحديثات ضرورية لتحسين جودة الخدمة.
+        </p>
+        <p class="text-gray-500 leading-relaxed mb-8">
+            يرجى المحاولة مرة أخرى لاحقاً، شكراً لتفهمكم.
+        </p>
+
+        <!-- زر إعادة المحاولة -->
+        <button onclick="location.reload()" 
+                class="inline-flex items-center gap-2 bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 px-8 rounded-xl shadow-lg transition-all hover:scale-105 active:scale-95">
+            <i class="ph ph-arrows-clockwise text-xl"></i>
+            إعادة المحاولة
+        </button>
+
+        <!-- معلومات التواصل -->
+        <div class="mt-12 pt-6 border-t border-gray-200">
+            <p class="text-sm text-gray-400 mb-3">للتواصل معنا</p>
+            <div class="flex justify-center gap-4">
+                <a href="tel:⁦+218 91-0069393⁩" class="flex items-center gap-2 text-orange-600 hover:text-orange-700 font-bold text-sm">
+                    <i class="ph ph-phone text-lg"></i> اتصل بنا
+                </a>
+                <a href="https://wa.me/⁦+218 91-0069393⁩" target="_blank" class="flex items-center gap-2 text-green-600 hover:text-green-700 font-bold text-sm">
+                    <i class="ph ph-whatsapp-logo text-lg"></i> واتساب
+                </a>
+            </div>
         </div>
+
+        <!-- التذييل -->
+        <p class="mt-8 text-xs text-gray-400">قاراج إيست كوست &copy; 2026</p>
     </div>
 
-    <script>
-        let currentKey = '';
-        let currentCorrectPass = '';
-
-        window.addEventListener('load', function() {
-            setTimeout(function() {
-                const splash = document.getElementById('splash-screen');
-                const main = document.getElementById('main-content');
-                splash.style.opacity = '0';
-                splash.style.visibility = 'hidden';
-                main.classList.remove('hidden-content');
-                main.classList.add('show-content');
-                loadCars();
-            }, 3000);
-        });
-
-        function switchTab(tab) {
-            document.getElementById("clientCarsView").classList.toggle("hidden", tab !== "cars");
-            document.getElementById("bookingPageView").classList.toggle("hidden", tab !== "booking");
-            document.getElementById("carsTabBtn").className = tab === "cars" ? "flex flex-col items-center text-orange-600" : "flex flex-col items-center text-gray-400";
-            document.getElementById("bookingTabBtn").className = tab === "booking" ? "flex flex-col items-center text-orange-600" : "flex flex-col items-center text-gray-400";
-        }
-
-        function loadCars() {
-            db.ref("cars").on("value", snapshot => {
-                const data = snapshot.val();
-                const list = document.getElementById("clientCars");
-                list.innerHTML = "";
-                if (data) {
-                    for (let key in data) {
-                        const car = data[key];
-                        const card = document.createElement("div");
-                        card.className = "bg-white p-4 rounded-xl shadow-sm border border-gray-100 car-card";
-                        card.setAttribute("data-number", car.number);
-                        card.innerHTML = `
-                            <div class="flex justify-between items-center">
-                                <div class="flex items-center gap-3">
-                                    <div class="bg-orange-100 p-2 rounded-lg text-orange-600">
-                                        <i class="ph ph-hash-straight text-xl font-bold"></i>
-                                    </div>
-                                    <span class="text-lg font-bold text-gray-700">${car.number}</span>
-                                </div>
-                                <button onclick="openPasswordModal('${key}', '${car.passwordCar}')" id="btn-${key}" 
-                                        class="bg-orange-50 text-orange-600 px-4 py-2 rounded-lg text-sm font-bold border border-orange-200">
-                                    عرض التفاصيل
-                                </button>
-                            </div>
-                            <div id="details-${key}" class="hidden mt-4 pt-4 border-t border-dashed border-gray-200 space-y-2">
-                                ${car.image ? `<img src="${car.image}" class="w-full h-48 object-cover rounded-xl mb-4 border shadow-sm" alt="صورة السيارة">` : ''}
-                                <p class="flex justify-between text-sm"><span class="text-gray-500">نوع السيارة:</span> <span class="font-bold">${car.model}</span></p>
-                                <p class="flex justify-between text-sm"><span class="text-gray-500">تاريخ الاستلام:</span> <span class="font-bold">${car.date}</span></p>
-                                <div class="mt-3 p-2 rounded text-center font-bold ${car.status === 'جاهزة' ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700'}">
-                                    الحالة: ${car.status}
-                                </div>
-                            </div>
-                        `;
-                        list.appendChild(card);
-                    }
-                }
-            });
-        }
-
-        function openPasswordModal(key, pass) {
-            currentKey = key;
-            currentCorrectPass = pass;
-            document.getElementById("passwordModal").classList.remove("hidden");
-            document.getElementById("modalPasswordInput").focus();
-        }
-
-        function closePasswordModal() {
-            document.getElementById("passwordModal").classList.add("hidden");
-            document.getElementById("modalPasswordInput").value = "";
-        }
-
-        function confirmUnlock() {
-            const userPass = document.getElementById("modalPasswordInput").value;
-            if (userPass === currentCorrectPass) {
-                document.getElementById(`details-${currentKey}`).classList.remove("hidden");
-                document.getElementById(`btn-${currentKey}`).classList.add("hidden");
-                closePasswordModal();
-            } else {
-                alert("كلمة السر خاطئة!");
-                document.getElementById("modalPasswordInput").value = "";
-            }
-        }
-
-        function filterCars() {
-            const val = document.getElementById("searchInput").value.toLowerCase();
-            const cards = document.querySelectorAll(".car-card");
-            cards.forEach(card => {
-                const number = card.getAttribute("data-number").toLowerCase();
-                card.style.display = number.includes(val) ? "block" : "none";
-            });
-        }
-
-        function submitBooking() {
-            const model = document.getElementById("bookingCarModel").value;
-            const date = document.getElementById("bookingDate").value;
-            const phone = document.getElementById("bookingPhone").value;
-            if (!model || !date || !phone) return alert("يرجى تعبئة كافة البيانات");
-            
-            db.ref("حجوزات").push({ carModel: model, date, phone, status: "قيد المراجعة" }).then(() => {
-                alert("تم إرسال طلب الحجز بنجاح");
-                document.getElementById("bookingCarModel").value = "";
-                document.getElementById("bookingDate").value = "";
-                document.getElementById("bookingPhone").value = "";
-            });
-        }
-    </script>
 </body>
 </html>
